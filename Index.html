@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smartclassroom and timetable scheduler</title>
+</head>
+<body>
+    <h1>AI Smart Classroom Timetable Scheduler</h1>
+    <form id="timetable-form">
+        <label for="classroom">Classroom:</label>
+        <input type="text" id="classroom" name="classroom" required>
+        <br><br>
+        <label for="subject">Subject:</label>
+        <input type="text" id="subject" name="subject" required>
+        <br><br>
+        <label for="teacher">Teacher:</label>
+        <input type="text" id="teacher" name="teacher" required>
+        <br><br>
+        <label for="day">Day:</label>
+        <select id="day" name="day" required>
+            <option value="">Select Day</option>
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+            <option>Saturday</option>
+        </select>
+        <br><br>
+        <label for="start-time">Start Time:</label>
+        <input type="time" id="start-time" name="start-time" required>
+        <br><br>
+        <label for="end-time">End Time:</label>
+        <input type="time" id="end-time" name="end-time" required>
+        <br><br>
+        <button type="submit">Add to Timetable</button>
+    </form>
+
+    <h2>Scheduled Timetable</h2>
+    <table border="1" id="timetable">
+        <thead>
+            <tr>
+                <th>Classroom</th>
+                <th>Subject</th>
+                <th>Teacher</th>
+                <th>Day</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Timetable entries will appear here -->
+        </tbody>
+    </table>
+
+    <script>
+    document.getElementById('timetable-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const classroom = document.getElementById('classroom').value;
+        const subject = document.getElementById('subject').value;
+        const teacher = document.getElementById('teacher').value;
+        const day = document.getElementById('day').value;
+        const startTime = document.getElementById('start-time').value;
+        const endTime = document.getElementById('end-time').value;
+
+        const table = document.getElementById('timetable').getElementsByTagName('tbody')[0];
+        const newRow = table.insertRow();
+
+        newRow.insertCell(0).textContent = classroom;
+        newRow.insertCell(1).textContent = subject;
+        newRow.insertCell(2).textContent = teacher;
+        newRow.insertCell(3).textContent = day;
+        newRow.insertCell(4).textContent = startTime;
+        newRow.insertCell(5).textContent = endTime;
+
+        document.getElementById('timetable-form').reset();
+    });
+    </script>
+    
+</body>
+</html>
+
+</html>
